@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأكاديمية الأردنية للإدارة الحكومية</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+
+<style>
+:root {
+  --maroon: #700000;
+  --maroon-2: #8b2435;
+  --green: #005623;
+  --green-light: #55bc8d;
+  --cream: #f4efe5;
+  --cream-dark: #e8e3d9;
+  --ink: #121212;
+  --tick: #1c2023;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Noto Kufi Arabic', 'Helvetica', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: #fff;
+  text-align: right;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+@media (max-width: 991.98px) { .container { padding: 0 24px; } }
+@media (max-width: 575.98px) { .container { padding: 0 16px; } }
+
+.d-none { display: none !important; }
+
+/* Section heading — 40px Kufi Light, tight tracking (design ref) */
+.sectionTitle {
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 1.4;
+  letter-spacing: -0.9px;
+  margin: 0;
+  color: #000;
+}
+.sectionTitle--center { text-align: center; }
+@media (max-width: 767.98px) { .sectionTitle { font-size: 30px; } }
+
+/* Underline draw-in — runs under every link (ported from the featured-cards
+   treatment; draws from the right to match RTL reading direction) */
+.u {
+  background-image: linear-gradient(currentColor, currentColor);
+  /* Noto Kufi has a very deep font descent, so the content-box bottom sits
+     far below the glyphs (and inside the next line on wrapped titles) —
+     raise the underline to hug the text instead */
+  background-position: 100% calc(100% - 0.24em);
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  transition: background-size 0.3s;
+  /* when the text wraps, give each line its own underline instead of
+     slicing one background box across the fragments (strike-through bug) */
+  -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+}
+a.u:hover, a:hover > .u, a:focus-visible > .u, a.u:focus-visible,
+button:hover > .u,
+.card:hover .u, .card:focus-within .u,
+.newsCard:hover .u, .newsCard:focus-within .u {
+  background-size: 100% 1px;
+}
+
+/* Pill button (hero: maroon, cards: green) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 0;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 24px;
+  cursor: pointer;
+}
+.btn svg { width: 16px; height: 16px; display: block; flex: none; }
+.btn--maroon { background: var(--maroon-2); }
+.btn--green { background: var(--green); }
+/* hover: shift the shade (no underline on button labels) */
+.btn { transition: background 0.3s; }
+.btn--maroon:hover,
+.card:hover .btn--maroon, .newsCard:hover .btn--maroon { background: #5e1220; }
+.btn--green:hover,
+.card:hover .btn--green, .newsCard:hover .btn--green { background: #00401a; }
+
+/* ================================================================
+   Top utility bar
+   ================================================================ */
+.topbar {
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), var(--maroon);
+  padding: 8px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+@media (max-width: 991.98px) { .topbar { padding: 8px 24px; } }
+.topbar__social {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.topbar__social a { display: flex; opacity: 0.9; transition: opacity 0.2s; }
+.topbar__social a:hover { opacity: 1; }
+.topbar__social img { width: 16px; height: 16px; }
+.topbar__links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.topbar__links a {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+  font-size: 12px;
+  line-height: 16px;
+}
+.topbar__links .ic {
+  background: var(--maroon);
+  border-radius: 999px;
+  padding: 6px;
+  display: flex;
+}
+.topbar__links .ic img { width: 16px; height: 16px; }
+@media (max-width: 575.98px) {
+  .topbar__links a span.u { display: none; }
+}
+
+/* ================================================================
+   Hero
+   ================================================================ */
+.hero {
+  position: relative;
+  height: 768px;
+  background: var(--maroon);
+  overflow: hidden;
+}
+@media (max-width: 991.98px) { .hero { height: 640px; } }
+@media (max-width: 575.98px) { .hero { height: 560px; } }
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.hero__bg.is-active { opacity: 1; }
+.hero__bg--building { object-position: 58% 50%; }
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 100%);
+}
+.hero__logo {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 88.7px;
+  height: 120px;
+}
+@media (max-width: 767.98px) { .hero__logo { width: 66px; height: 90px; } }
+
+.mainNav {
+  position: absolute;
+  top: 41px;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.mainNav__group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.mainNav a {
+  color: #fff;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.2px;
+}
+.mainNav__burger {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+}
+.mainNav__burger img { width: 24px; height: 24px; }
+@media (max-width: 991.98px) {
+  .mainNav { top: 24px; }
+  .mainNav__group > a { display: none; }
+  .mainNav__group > .mainNav__burger { display: flex; }
+}
+
+.hero__card {
+  position: absolute;
+  right: 48px;
+  bottom: 52px;
+  width: 400px;
+  max-width: calc(100% - 48px);
+  background: var(--cream);
+  border-radius: 8px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+@media (max-width: 991.98px) { .hero__card { right: 24px; bottom: 32px; max-width: calc(100% - 48px); } }
+@media (max-width: 575.98px) { .hero__card { right: 16px; left: 16px; width: auto; max-width: none; gap: 32px; } }
+.hero__progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+  border-radius: 999px;
+  position: relative;
+}
+/* Instagram-story style: each segment fills over the slide's duration
+   (right→left in RTL); done segments stay full, upcoming stay empty */
+.hero__progress i {
+  flex: 1;
+  height: 2px;
+  background: rgba(0,0,0,0.15);
+  position: relative;
+  overflow: hidden;
+}
+.hero__progress i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+}
+.hero__progress i.is-done::after { transform: scaleX(1); }
+.hero__progress i.is-playing::after {
+  animation: heroFill 5s linear forwards;
+}
+@keyframes heroFill {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.hero__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* RTL: start = right */
+  gap: 24px;
+}
+.hero__title {
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 40px;
+  letter-spacing: -0.9px;
+  color: #000;
+  margin: 0;
+  width: 100%;
+  min-height: 80px; /* 2 lines — keeps the card steady while titles rotate */
+  transition: opacity 0.45s ease;
+}
+.hero__title.is-fading { opacity: 0; }
+@media (max-width: 575.98px) { .hero__title { font-size: 22px; line-height: 32px; } }
+
+/* ================================================================
+   Cards (services / events) + rise-in animation
+   ================================================================ */
+.services { padding: 76px 0 104px; }
+.services .sectionTitle { margin-bottom: 34px; }
+
+.cardGrid {
+  display: grid;
+  gap: 16px;
+}
+.cardGrid--4 { grid-template-columns: repeat(4, 1fr); }
+.cardGrid--3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1199.98px) {
+  .cardGrid--4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 991.98px) {
+  .cardGrid--3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 639.98px) {
+  .cardGrid--4 { grid-template-columns: 1fr; }
+}
+
+/* Staggered entrance: rise 120px over 1.2s, delays .1/.25/.4/.55s
+   (same treatment as the previous featured-cards grid) */
+.rise > .card {
+  opacity: 0.01;
+  transform: translateY(120px);
+  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: 0.1s;
+}
+.rise > .card:nth-child(2) { transition-delay: 0.25s; }
+.rise > .card:nth-child(3) { transition-delay: 0.4s; }
+.rise > .card:nth-child(4) { transition-delay: 0.55s; }
+.rise.is-inview > .card { opacity: 1; transform: translateY(0); }
+
+.card {
+  position: relative;
+  height: 400px;
+  border-radius: 8px;
+  background: var(--cream);
+  overflow: hidden;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  cursor: pointer;
+}
+.card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* zoom animates in over .3s on hover; snaps back on leave (original behavior) */
+.card:hover .card__img,
+.card:focus-within .card__img {
+  transform: scale(1.1);
+  transition: all 0.3s;
+}
+.card__box {
+  position: relative;
+  background: #fff;
+  border-radius: 6px;
+  padding: 16px;
+  width: 100%;
+}
+.card__title {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.35;
+  margin: 0;
+  color: #000;
+}
+.card__desc {
+  font-size: 16px;
+  line-height: 24px;
+  margin: 16px 0 0;
+  color: #000;
+}
+.card__box .btn { margin-top: 24px; }
+.cardLink {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  font-size: 0;
+  display: block;
+}
+
+/* Events variants */
+.events { padding: 24px 0 110px; }
+.events .sectionTitle { margin-bottom: 34px; }
+.events .card__title { font-size: 24px; }
+
+/* ================================================================
+   Video section
+   ================================================================ */
+.videoSec {
+  background: var(--cream);
+  padding: 56px 0 40px;
+}
+.videoSec .sectionTitle { margin-bottom: 40px; }
+.videoBox {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  background: var(--cream-dark);
+  cursor: pointer;
+  overflow: hidden;
+}
+.videoBox__thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* light shade so the play button reads over the thumbnail */
+.videoBox::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.18);
+}
+.videoBox__play { z-index: 1; }
+.videoBox__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 96px;
+  height: 96px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.videoBox__play:hover { transform: translate(-50%, -50%) scale(1.08); }
+.videoBox__play img { width: 100%; height: 100%; display: block; }
+@media (max-width: 575.98px) { .videoBox__play { width: 64px; height: 64px; } }
+
+/* ================================================================
+   إنجازاتنا — timeline carousel section
+   (component kept as-is; root font-size buckets scoped to the section
+   so its em-based sizing keeps working inside the new page)
+   ================================================================ */
+.timelineWrapper {
+  --tick: #a78383; /* tick/label rose from the Figma frame */
+  position: relative;
+  overflow: hidden;
+  font-size: 16px;
+  line-height: 1.625;
+  background: #5A1722;
+  padding: 56px 0 41px; /* frame 2990: heading top / tick-bottom paddings */
+}
+@media (min-width: 1600px)                           { .timelineWrapper { font-size: 15px; } }
+@media (min-width: 1200px) and (max-width: 1599.98px){ .timelineWrapper { font-size: 14px; } }
+@media (min-width: 992px)  and (max-width: 1199.98px){ .timelineWrapper { font-size: 13px; } }
+@media (min-width: 768px)  and (max-width: 991.98px) { .timelineWrapper { font-size: 12px; } }
+@media (min-width: 576px)  and (max-width: 767.98px) { .timelineWrapper { font-size: 13px; } }
+@media (max-width: 575.98px)                         { .timelineWrapper { font-size: 12px; } }
+/* section head: title top-right (frame 2990), big active year centered */
+.timeline-head { position: relative; }
+.timelineWrapper .sectionTitle {
+  color: #f4efe5;
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 28px;
+  line-height: 1.4;
+}
+.timeline-bigYear {
+  text-align: center;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f4efe5;
+  padding: 4px 0;
+  transition: opacity 0.25s ease;
+}
+.timeline-bigYear.is-fading { opacity: 0; }
+@media (max-width: 767.98px) { .timeline-bigYear { font-size: 44px; } }
+
+.timelineWrapper .slide-container { padding: 2.5em 0 3em; }
+
+/* ============ Cards carousel (Swiper coverflow) ============ */
+.milestones-wrapper { position: relative; }
+.milestones-wrapper .swiper { width: 100%; }
+#milestone-swiper .swiper-wrapper { height: auto !important; }
+
+.milestones-wrapper .swiper-slide {
+  width: 51.25em;
+  height: 26.75em;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.625em;
+}
+/* blur only once Swiper is running, so a JS/CDN failure degrades to
+   sharp readable cards instead of a permanently blurred row */
+.milestones-wrapper .swiper-initialized .swiper-slide {
+  filter: blur(6px);
+  opacity: 0.5;
+}
+.milestones-wrapper .swiper-slide.swiper-slide-active {
+  filter: blur(0);
+  opacity: 1;
+}
+.milestones-wrapper .swiper-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 0.625em;
+}
+
+/* Cream card floating inside the image, bottom-centered (date moved to
+   the big year in the header band) */
+.milestones-wrapper .swiper-slide .imageTxt-hldr {
+  position: absolute;
+  bottom: 1.5em;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68%;
+  z-index: 1;
+  background: var(--cream);
+  border-radius: 0.5em;
+  padding: 1.5em 2em;
+  text-align: center;
+  color: #1e1e1e;
+}
+.milestones-wrapper .swiper-slide .imageTxt-hldr .dateLocale { display: none; }
+.milestones-wrapper .swiper-slide .imageTxt-hldr h2 {
+  font-size: 1.5em;
+  font-weight: 700;
+  color: #121212;
+  margin: 0;
+  line-height: 1.6;
+  word-wrap: break-word;
+}
+.milestones-wrapper .swiper-slide .imageTxt-hldr .textMain {
+  font-size: 0.95em;
+  line-height: 1.7;
+  margin-top: 0.5em;
+  color: #3a3a3a;
+}
+@media (max-width: 767.98px) {
+  .milestones-wrapper .swiper-slide .imageTxt-hldr { width: 82%; padding: 1em 1.25em; }
+  .milestones-wrapper .swiper-slide .imageTxt-hldr .textMain { display: none; }
+}
+
+/* Navigation buttons — circled chevrons, vertically centered */
+.milestones-wrapper .swiper-button-prev,
+.milestones-wrapper .swiper-button-next {
+  width: 2.75em;
+  height: 2.75em;
+  margin-top: -1.375em;
+  top: 50%;
+  color: #f4efe5;
+  background-color: currentColor;
+  transition: transform 0.2s, color 0.2s;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+          mask-size: 100% 100%;
+}
+.milestones-wrapper .swiper-button-prev::after,
+.milestones-wrapper .swiper-button-next::after { display: none; }
+.milestones-wrapper .swiper-button-prev:hover,
+.milestones-wrapper .swiper-button-next:hover { color: #fff; }
+
+/* prev sits on the RIGHT edge with a right-pointing chevron, next on the LEFT */
+.milestones-wrapper .swiper-button-prev,
+.milestones-wrapper .swiper-rtl .swiper-button-prev {
+  right: 14%; left: auto;
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'><circle cx='22' cy='22' r='20.5' fill='none' stroke='black' stroke-width='1.8'/><path d='M19.5 14l8 8-8 8' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+          mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'><circle cx='22' cy='22' r='20.5' fill='none' stroke='black' stroke-width='1.8'/><path d='M19.5 14l8 8-8 8' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+.milestones-wrapper .swiper-button-next,
+.milestones-wrapper .swiper-rtl .swiper-button-next {
+  left: 14%; right: auto;
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'><circle cx='22' cy='22' r='20.5' fill='none' stroke='black' stroke-width='1.8'/><path d='M24.5 14l-8 8 8 8' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+          mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'><circle cx='22' cy='22' r='20.5' fill='none' stroke='black' stroke-width='1.8'/><path d='M24.5 14l-8 8 8 8' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+@media (min-width: 1400px) and (max-width: 1599.98px) {
+  .milestones-wrapper .swiper-button-prev, .milestones-wrapper .swiper-rtl .swiper-button-prev { right: 8%; }
+  .milestones-wrapper .swiper-button-next, .milestones-wrapper .swiper-rtl .swiper-button-next { left: 8%; }
+}
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .milestones-wrapper .swiper-button-prev, .milestones-wrapper .swiper-rtl .swiper-button-prev { right: 11%; }
+  .milestones-wrapper .swiper-button-next, .milestones-wrapper .swiper-rtl .swiper-button-next { left: 11%; }
+}
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .milestones-wrapper .swiper-button-prev, .milestones-wrapper .swiper-rtl .swiper-button-prev { right: 8%; }
+  .milestones-wrapper .swiper-button-next, .milestones-wrapper .swiper-rtl .swiper-button-next { left: 8%; }
+}
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .milestones-wrapper .swiper-button-prev, .milestones-wrapper .swiper-rtl .swiper-button-prev { right: 3%; }
+  .milestones-wrapper .swiper-button-next, .milestones-wrapper .swiper-rtl .swiper-button-next { left: 3%; }
+}
+@media (max-width: 575.98px) {
+  .milestones-wrapper .swiper-button-prev, .milestones-wrapper .swiper-rtl .swiper-button-prev { right: 1%; }
+  .milestones-wrapper .swiper-button-next, .milestones-wrapper .swiper-rtl .swiper-button-next { left: 1%; }
+}
+
+/* Responsive slide sizes */
+@media (min-width: 1400px) and (max-width: 1599.98px) {
+  .milestones-wrapper .swiper-slide { width: 68.75em; height: 32.5em; }
+}
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .milestones-wrapper .swiper-slide { width: 33.75em; height: 18.75em; }
+  .milestones-wrapper .swiper-slide .imageTxt-hldr h2 { font-size: 1.5em; }
+  .milestones-wrapper .swiper-slide .imageTxt-hldr .dateLocale { font-size: 1em; }
+}
+@media (max-width: 575.98px) {
+  .milestones-wrapper .swiper-slide { width: 26.25em; height: 18.75em; }
+  .milestones-wrapper .swiper-slide .imageTxt-hldr h2 { font-size: 1.5em; }
+  .milestones-wrapper .swiper-slide .imageTxt-hldr .dateLocale { font-size: 1em; }
+}
+@media (max-width: 358.99px) {
+  .milestones-wrapper .swiper-slide { width: 21.875em; height: 18.75em; }
+}
+
+/* ============ Year timeline (Slick) ============ */
+.timelineWrapper .timeline-slider {
+  position: relative;
+  padding-top: 2.5em;
+}
+.timelineWrapper .timeline-slider .slick-track {
+  display: flex;
+  align-items: flex-end; /* tick bottoms align; active box grows upward */
+}
+
+/* Frame 2990 ruler: label above a tall centre tick, one short tick at the
+   cell boundaries, everything bottom-aligned (measurements at 14px scale:
+   label 18px, tall tick 3×39px, short 3×23px, cell 99px) */
+.timelineWrapper .timeline-slider .timeline-year {
+  position: relative;
+  text-align: center;
+  height: 7.1em;
+  padding-bottom: 2.8em;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  cursor: pointer;
+  background-color: transparent;
+  background-image:
+    linear-gradient(var(--tick), var(--tick)),
+    linear-gradient(var(--tick), var(--tick)),
+    linear-gradient(var(--tick), var(--tick));
+  background-size: 3px 2.8em, 3px 1.65em, 3px 1.65em;
+  background-position: 50% bottom, 0 bottom, 100% bottom;
+  background-repeat: no-repeat;
+}
+.timelineWrapper .timeline-slider .timeline-year h2 {
+  font-size: 1.3em;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.4;
+  color: var(--tick);
+}
+/* active year: cream box around the year with its own dark tick inside */
+.timelineWrapper .timeline-slider .timeline-year.slick-current {
+  padding-bottom: 0;
+  background-image: /* keep only the boundary ticks */
+    linear-gradient(var(--tick), var(--tick)),
+    linear-gradient(var(--tick), var(--tick));
+  background-size: 3px 1.65em, 3px 1.65em;
+  background-position: 0 bottom, 100% bottom;
+}
+.timelineWrapper .timeline-slider .timeline-year.slick-current h2 {
+  display: inline-block;
+  align-self: center;
+  background: var(--cream);
+  border-radius: 0.57em;
+  color: #121212;
+  font-weight: 800;
+  padding: 1.05em 1.15em 0.85em;
+}
+.timelineWrapper .timeline-slider .timeline-year.slick-current h2::after {
+  content: "";
+  display: block;
+  width: 3px;
+  height: 2.15em;
+  background: #121212;
+  margin: 0.15em auto 0;
+}
+
+/* Black indicator line dropping from the active year — replaced by the
+   cream active-year box; kept in the DOM for the sync JS, never shown */
+.timelineWrapper .vertical-line {
+  display: none;
+  width: 5px;
+  height: 6.5em;
+  position: absolute;
+  bottom: 0;
+  right: 36%;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.timelineWrapper .vertical-line .inner {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+/* ================================================================
+   آخر الأخبار — news carousel
+   ================================================================ */
+.news { padding: 24px 0 140px; }
+.news__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.news__arrows { display: flex; gap: 8px; }
+.news__arrows button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink);
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+.news__arrows button:hover { background: var(--maroon); border-color: var(--maroon); color: #fff; }
+.news__arrows svg { width: 18px; height: 18px; display: block; }
+
+.newsSlider .slick-list { margin: 0 -8px; }
+.newsSlider .slick-slide { margin: 0 8px; }
+.newsSlider .slick-track { display: flex; }
+
+.newsCard {
+  position: relative;
+  background: var(--cream);
+  border-radius: 8px;
+  padding: 24px;
+  min-height: 196px;
+  display: flex !important;
+  gap: 8px;
+  align-items: stretch;
+  cursor: pointer;
+}
+.newsCard__img {
+  flex: none;
+  width: 144px;
+  height: 144px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.newsCard__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.newsCard__title {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 32px;
+  margin: 0;
+  color: #000;
+}
+.newsCard__body .btn {
+  margin-top: auto;
+  align-self: flex-start; /* RTL: start = right edge of the text column (design) */
+}
+@media (max-width: 575.98px) {
+  .newsCard { flex-direction: column; }
+  .newsCard__img { width: 100%; height: 160px; }
+  .newsCard__body .btn { margin-top: 16px; }
+}
+
+/* Rise-in for news cards (slick-wrapped, so target the cards) */
+.newsRise .newsCard {
+  opacity: 0.01;
+  transform: translateY(120px);
+  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: 0.1s;
+}
+.newsRise .slick-slide:nth-child(2) .newsCard { transition-delay: 0.25s; }
+.newsRise .slick-slide:nth-child(3) .newsCard { transition-delay: 0.4s; }
+.newsRise.is-inview .newsCard { opacity: 1; transform: translateY(0); }
+
+/* ================================================================
+   Footer
+   ================================================================ */
+.contactBar {
+  background: var(--cream-dark);
+  padding: 32px 0;
+}
+.contactBar__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.contactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.contactItem__ic {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--maroon);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.contactItem__ic svg { width: 22px; height: 22px; }
+.contactItem b {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: #000;
+}
+.contactItem__txt span {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  color: #5b5b5b;
+  max-width: 170px;
+}
+
+.footerMain {
+  background: var(--cream);
+  padding: 64px 0 40px;
+}
+.footerMain__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+.footerMain__logo { height: 96px; width: auto; }
+.footer__social { display: flex; gap: 6px; }
+.footer__social a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+.footer__social a:hover { transform: translateY(-2px); }
+.footer__social img { width: 24px; height: 24px; }
+
+.footerCols {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 24px;
+}
+@media (max-width: 1199.98px) { .footerCols { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 767.98px) { .footerCols { grid-template-columns: repeat(2, 1fr); } }
+.footerCol h4 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  margin: 0 0 16px;
+  color: #000;
+}
+.footerCol h4 + ul + h4 { margin-top: 32px; }
+.footerCol ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.footerCol li { margin-bottom: 12px; }
+.footerCol a {
+  font-size: 14px;
+  line-height: 20px;
+  color: #333;
+}
+
+.footerPartners {
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  margin-top: 48px;
+  padding-top: 33px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.footerPartners img { height: 77px; width: auto; }
+@media (max-width: 767.98px) { .footerPartners { justify-content: center; } .footerPartners img { height: 56px; } }
+
+.bottomBar {
+  background: var(--cream-dark);
+  padding: 16px 0;
+}
+.bottomBar__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  line-height: 24px;
+}
+.bottomBar__links {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.bottomBar__links a { color: var(--ink); }
+.bottomBar__copy { margin: 0; color: var(--ink); }
+</style>
+<noscript>
+<style>
+  .timelineWrapper .vertical-line { display: none; }
+  .rise > .card, .newsRise .newsCard { opacity: 1; transform: none; }
+  .newsSlider { display: flex; gap: 16px; }
+  .newsSlider > .newsCard { flex: 1; }
+</style>
+</noscript>
+</head>
+<body>
+
+<!-- ============ Top utility bar ============ -->
+<div class="topbar">
+  <div class="topbar__social">
+    <a href="#" aria-label="RSS"><img src="assets/ic-rss.svg" alt=""></a>
+    <a href="#" aria-label="LinkedIn"><img src="assets/ic-linkedin.svg" alt=""></a>
+    <a href="#" aria-label="YouTube"><img src="assets/ic-youtube.svg" alt=""></a>
+    <a href="#" aria-label="Instagram"><img src="assets/ic-instagram.svg" alt=""></a>
+    <a href="#" aria-label="X"><img src="assets/ic-x.svg" alt=""></a>
+    <a href="#" aria-label="Facebook"><img src="assets/ic-facebook.svg" alt=""></a>
+  </div>
+  <div class="topbar__links">
+    <a href="#"><span class="u">البحث</span><span class="ic"><img src="assets/ic-search.svg" alt=""></span></a>
+    <a href="#"><span class="u">بوابة الموظفين</span><span class="ic"><img src="assets/ic-portal.svg" alt=""></span></a>
+    <a href="#"><span class="u">منصة بأمان</span><span class="ic"><img src="assets/ic-aman.svg" alt=""></span></a>
+  </div>
+</div>
+
+<!-- ============ Hero ============ -->
+<section class="hero">
+  <img class="hero__bg hero__bg--building is-active" src="assets/hero-bg.png" alt="مبنى الأكاديمية الأردنية للإدارة الحكومية">
+  <img class="hero__bg" src="assets/img-srv-training.png" alt="" aria-hidden="true">
+  <img class="hero__bg" src="assets/img-srv-lab.png" alt="" aria-hidden="true">
+  <img class="hero__bg" src="assets/img-srv-lab-bg.png" alt="" aria-hidden="true">
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <img class="hero__logo" src="assets/logo.svg" alt="الأكاديمية الأردنية للإدارة الحكومية">
+
+  <nav class="mainNav container" aria-label="التنقل الرئيسي">
+    <div class="mainNav__group">
+      <button class="mainNav__burger" aria-label="القائمة"><img src="assets/ic-menu.svg" alt=""></button>
+      <a href="#" class="u">عن المعهد</a>
+      <a href="#" class="u">التدريب</a>
+      <a href="#" class="u">الخدمات</a>
+      <a href="#" class="u">المدربين</a>
+    </div>
+    <div class="mainNav__group">
+      <a href="#" class="u">اتصل بنا</a>
+      <a href="#" class="u" lang="en" dir="ltr">En</a>
+    </div>
+  </nav>
+
+  <div class="hero__card">
+    <div class="hero__progress" aria-hidden="true">
+      <i class="is-playing"></i><i></i><i></i><i></i>
+    </div>
+    <div class="hero__body">
+      <h1 class="hero__title" id="hero-title">خمسة عقود من بناء<br>القيادات والكفاءات الإدارية</h1>
+      <a class="btn btn--maroon" href="#">
+        <span>معرفة المزيد</span>
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ الخدمات ============ -->
+<section class="services">
+  <div class="container">
+    <h2 class="sectionTitle">الخدمات</h2>
+    <div class="cardGrid cardGrid--4 rise">
+
+      <article class="card">
+        <img class="card__img" src="assets/img-srv-training.png" alt="">
+        <div class="card__box">
+          <h3 class="card__title" id="srv1-t"><span class="u">خدمات التدريب</span></h3>
+          <p class="card__desc">برامج تدريبية متخصصة لتطوير كفاءات موظفي القطاع العام وتعزيز أدائهم المؤسسي</p>
+          <span class="btn btn--green" aria-hidden="true">
+            <span>معرفة المزيد</span>
+            <svg viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <a class="cardLink" href="#" aria-labelledby="srv1-t">معرفة المزيد</a>
+      </article>
+
+      <article class="card">
+        <img class="card__img" src="assets/img-srv-lab-bg.png" alt="">
+        <div class="card__box">
+          <h3 class="card__title" id="srv2-t"><span class="u">مركز الشراكات الإستراتيجية</span></h3>
+          <p class="card__desc">نبني علاقات تعاون فاعلة مع الجهات الحكومية والمؤسسات الدولية لتحقيق أهداف التنمية الإدارية</p>
+          <span class="btn btn--green" aria-hidden="true">
+            <span>معرفة المزيد</span>
+            <svg viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <a class="cardLink" href="#" aria-labelledby="srv2-t">معرفة المزيد</a>
+      </article>
+
+      <article class="card">
+        <img class="card__img" src="assets/img-srv-future.png" alt="">
+        <div class="card__box">
+          <h3 class="card__title" id="srv3-t"><span class="u">مراكز الجاهزية للمستقبل</span></h3>
+          <p class="card__desc">نُجهّز الكوادر الحكومية بالمهارات والأدوات اللازمة لمواكبة متطلبات التحول الرقمي وتحديات المستقبل</p>
+          <span class="btn btn--green" aria-hidden="true">
+            <span>معرفة المزيد</span>
+            <svg viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <a class="cardLink" href="#" aria-labelledby="srv3-t">معرفة المزيد</a>
+      </article>
+
+      <article class="card">
+        <img class="card__img" src="assets/img-srv-lab.png" alt="">
+        <div class="card__box">
+          <h3 class="card__title" id="srv4-t"><span class="u">مختبر السياسات</span></h3>
+          <p class="card__desc">بيئة بحثية متخصصة لتحليل السياسات العامة وتطوير حلول إدارية مبنية على الدليل والبيانات</p>
+          <span class="btn btn--green" aria-hidden="true">
+            <span>معرفة المزيد</span>
+            <svg viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <a class="cardLink" href="#" aria-labelledby="srv4-t">معرفة المزيد</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ تعرف على الأكاديمية ============ -->
+<section class="videoSec">
+  <div class="container">
+    <h2 class="sectionTitle sectionTitle--center">تعرف على الأكاديمية</h2>
+    <div class="videoBox">
+      <img class="videoBox__thumb" src="assets/img-srv-training.png" alt="جولة داخل الأكاديمية">
+      <button class="videoBox__play" aria-label="تشغيل الفيديو"><img src="assets/play-circle.svg" alt=""></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ إنجازاتنا — timeline carousel ============ -->
+<section class="timelineWrapper">
+  <div class="container">
+
+    <div class="timeline-head">
+      <h2 class="sectionTitle">إنجازاتنا</h2>
+      <div class="timeline-bigYear" id="timeline-big-year" aria-hidden="true">2026</div>
+    </div>
+
+    <div class="slide-container">
+      <div class="milestones-wrapper">
+        <div class="swiper" id="milestone-swiper">
+          <div class="swiper-wrapper">
+
+            <div class="swiper-slide" data-year="2026">
+              <div class="imageTxt-hldr">
+                <div class="date d-none">03 June 2026</div>
+                <div class="dateLocale">03 يونيو 2026</div>
+                <h2>تخريج دفعة جديدة من برنامج قيادات المستقبل</h2>
+                <div class="textMain">احتفلت الأكاديمية بتخريج كوكبة جديدة من القيادات المؤهلة لدفع مسيرة التحديث الحكومي</div>
+              </div>
+              <img loading="lazy" src="https://picsum.photos/seed/mile2026a/1200/700" alt="تخريج دفعة جديدة من برنامج قيادات المستقبل">
+            </div>
+
+            <div class="swiper-slide" data-year="2026">
+              <div class="imageTxt-hldr">
+                <div class="date d-none">15 March 2026</div>
+                <div class="dateLocale">15 مارس 2026</div>
+                <h2>إطلاق مختبر الابتكار الحكومي</h2>
+                <div class="textMain">منصة وطنية لاحتضان الأفكار الريادية وتحويلها إلى حلول حكومية قابلة للتطبيق</div>
+              </div>
+              <img loading="lazy" src="https://picsum.photos/seed/mile2026b/1200/700" alt="إطلاق مختبر الابتكار الحكومي">
+            </div>
+
+            <div class="swiper-slide" data-year="2025">
+              <div class="imageTxt-hldr">
+                <div class="date d-none">07 October 2025</div>
+                <div class="dateLocale">07 أكتوبر 2025</div>
+                <h2>الاحتفال بمرور عشرين عاماً على التأسيس</h2>
+                <div class="textMain">عقدان من العطاء في بناء القدرات المؤسسية وتطوير الكفاءات الإدارية في القطاع العام</div>
+              </div>
+              <img loading="lazy" src="https://picsum.photos/seed/mile2025/1200/700" alt="الاحتفال بمرور عشرين عاماً على التأسيس">
+            </div>
+
+            <div class="swiper-slide" data-year="2023">
+              <div class="imageTxt-hldr">
+                <div class="date d-none">12 September 2023</div>
+                <div class="dateLocale">12 سبتمبر 2023</div>
+                <h2>توقيع شراكات دولية جديدة</h2>
+                <div class="textMain">اتفاقيات تعاون مع مؤسسات إقليمية ودولية لتبادل الخبرات وأفضل الممارسات الإدارية</div>
+              </div>
+              <img loading="lazy" src="https://picsum.photos/seed/mile2023a/1200/700" alt="توقيع شراكات دولية جديدة">
+            </div>
+
+            <div class="swiper-slide" data-year="2023">
+              <div class="imageTxt-hldr">
+                <div class="date d-none">20 April 2023</div>
+                <div class="dateLocale">20 أبريل 2023</div>
+                <h2>افتتاح مركز الدراسات المستقبلية</h2>
+                <div class="textMain">مركز متخصص لاستشراف المستقبل ودعم صناعة القرار الحكومي بالأدلة والبيانات</div>
+              </div>
+              <img loading="lazy" src="https://picsum.photos/seed/mile2023b/1200/700" alt="افتتاح مركز الدراسات المستقبلية">
+            </div>
+
+            <div class="swiper-slide" data-year="2022">
+              <div class="imageTxt-hldr">
+                <div class="date d-none">18 May 2022</div>
+                <div class="dateLocale">18 مايو 2022</div>
+                <h2>إطلاق برنامج الماجستير التنفيذي</h2>
+                <div class="textMain">برنامج نوعي يستهدف صقل مهارات القيادات العليا في الإدارة العامة والحوكمة</div>
+              </div>
+              <img loading="lazy" src="https://picsum.photos/seed/mile2022/1200/700" alt="إطلاق برنامج الماجستير التنفيذي">
+            </div>
+
+            <div class="swiper-slide" data-year="2021">
+              <div class="imageTxt-hldr">
+                <div class="date d-none">10 November 2021</div>
+                <div class="dateLocale">10 نوفمبر 2021</div>
+                <h2>تصنيف متقدم بين مراكز الأبحاث الإقليمية</h2>
+                <div class="textMain">تقدم ملموس في التصنيفات الإقليمية تتويجاً لجهود البحث والتطوير المؤسسي</div>
+              </div>
+              <img loading="lazy" src="https://picsum.photos/seed/mile2021/1200/700" alt="تصنيف متقدم بين مراكز الأبحاث الإقليمية">
+            </div>
+
+            <div class="swiper-slide" data-year="2020">
+              <div class="imageTxt-hldr">
+                <div class="date d-none">22 March 2020</div>
+                <div class="dateLocale">22 مارس 2020</div>
+                <h2>التحول الكامل إلى التعلم الرقمي</h2>
+                <div class="textMain">تم العمل على تحويل كامل البرامج التدريبية إلى منصات رقمية تفاعلية خلال فترة قياسية</div>
+              </div>
+              <img loading="lazy" src="https://picsum.photos/seed/mile2020/1200/700" alt="التحول الكامل إلى التعلم الرقمي">
+            </div>
+
+            <div class="swiper-slide" data-year="2019">
+              <div class="imageTxt-hldr">
+                <div class="date d-none">05 February 2019</div>
+                <div class="dateLocale">05 فبراير 2019</div>
+                <h2>استضافة المنتدى السنوي للإدارة الحكومية</h2>
+                <div class="textMain">ملتقى سنوي يجمع صناع القرار والخبراء لمناقشة مستقبل الإدارة الحكومية</div>
+              </div>
+              <img loading="lazy" src="https://picsum.photos/seed/mile2019/1200/700" alt="استضافة المنتدى السنوي للإدارة الحكومية">
+            </div>
+
+            <div class="swiper-slide" data-year="2018">
+              <div class="imageTxt-hldr">
+                <div class="date d-none">14 October 2018</div>
+                <div class="dateLocale">14 أكتوبر 2018</div>
+                <h2>توسعة الحرم الرئيسي وافتتاح المكتبة</h2>
+                <div class="textMain">توسعة شاملة للمرافق التعليمية بما يعزز البيئة التدريبية والبحثية للمنتسبين</div>
+              </div>
+              <img loading="lazy" src="https://picsum.photos/seed/mile2018/1200/700" alt="توسعة الحرم الرئيسي وافتتاح المكتبة">
+            </div>
+
+            <div class="swiper-slide" data-year="2017">
+              <div class="imageTxt-hldr">
+                <div class="date d-none">09 May 2017</div>
+                <div class="dateLocale">09 مايو 2017</div>
+                <h2>إطلاق سلسلة الحوارات الحكومية</h2>
+                <div class="textMain">سلسلة حوارية دورية تفتح النقاش حول قضايا التطوير الإداري والخدمة المدنية</div>
+              </div>
+              <img loading="lazy" src="https://picsum.photos/seed/mile2017/1200/700" alt="إطلاق سلسلة الحوارات الحكومية">
+            </div>
+
+            <div class="swiper-slide" data-year="2016">
+              <div class="imageTxt-hldr">
+                <div class="date d-none">28 September 2016</div>
+                <div class="dateLocale">28 سبتمبر 2016</div>
+                <h2>اعتماد أكاديمي دولي جديد</h2>
+                <div class="textMain">حصول برامج الأكاديمية على اعتمادات دولية تعزز جودة مخرجاتها التدريبية</div>
+              </div>
+              <img loading="lazy" src="https://picsum.photos/seed/mile2016/1200/700" alt="اعتماد أكاديمي دولي جديد">
+            </div>
+
+            <div class="swiper-slide" data-year="2015">
+              <div class="imageTxt-hldr">
+                <div class="date d-none">17 June 2015</div>
+                <div class="dateLocale">17 يونيو 2015</div>
+                <h2>تخريج أول دفعة من برنامج الدبلوم التنفيذي</h2>
+                <div class="textMain">تم العمل على تطوير معايير لتأهيل مدرب لغايات الاستعانة بهم في تنفيذ البرامج التدريبية</div>
+              </div>
+              <img loading="lazy" src="https://picsum.photos/seed/mile2015/1200/700" alt="تخريج أول دفعة من برنامج الدبلوم التنفيذي">
+            </div>
+
+            <div class="swiper-slide" data-year="2014">
+              <div class="imageTxt-hldr">
+                <div class="date d-none">20 February 2014</div>
+                <div class="dateLocale">20 فبراير 2014</div>
+                <h2>إطلاق برنامج تطوير القيادات الشابة</h2>
+                <div class="textMain">برنامج وطني لإعداد جيل جديد من القيادات الشابة في مؤسسات القطاع العام</div>
+              </div>
+              <img loading="lazy" src="https://picsum.photos/seed/mile2014a/1200/700" alt="إطلاق برنامج تطوير القيادات الشابة">
+            </div>
+
+            <div class="swiper-slide" data-year="2014">
+              <div class="imageTxt-hldr">
+                <div class="date d-none">20 March 2014</div>
+                <div class="dateLocale">20 مارس 2014</div>
+                <h2>تأسيس مجلس تبادل المعرفة</h2>
+                <div class="textMain">إطار مؤسسي لتبادل المعرفة والخبرات بين الجهات الحكومية والشركاء</div>
+              </div>
+              <img loading="lazy" src="https://picsum.photos/seed/mile2014b/1200/700" alt="تأسيس مجلس تبادل المعرفة">
+            </div>
+
+          </div>
+        </div>
+        <div id="milestone-w-swiper-button-prev" class="swiper-button-prev" role="button" aria-label="السابق"></div>
+        <div id="milestone-w-swiper-button-next" class="swiper-button-next" role="button" aria-label="التالي"></div>
+      </div>
+    </div>
+
+    <div class="timeline-slider">
+      <div class="timeline-year"><h2>2026</h2></div>
+      <div class="timeline-year"><h2>2025</h2></div>
+      <div class="timeline-year"><h2>2023</h2></div>
+      <div class="timeline-year"><h2>2022</h2></div>
+      <div class="timeline-year"><h2>2021</h2></div>
+      <div class="timeline-year"><h2>2020</h2></div>
+      <div class="timeline-year"><h2>2019</h2></div>
+      <div class="timeline-year"><h2>2018</h2></div>
+      <div class="timeline-year"><h2>2017</h2></div>
+      <div class="timeline-year"><h2>2016</h2></div>
+      <div class="timeline-year"><h2>2015</h2></div>
+      <div class="timeline-year"><h2>2014</h2></div>
+    </div>
+
+    <div class="vertical-line"><div class="inner"></div></div>
+
+  </div>
+</section>
+
+<!-- ============ الفعاليات ============ -->
+<section class="events">
+  <div class="container">
+    <h2 class="sectionTitle">الفعاليات</h2>
+    <div class="cardGrid cardGrid--3 rise">
+
+      <article class="card">
+        <img class="card__img" src="assets/img-srv-future.png" alt="">
+        <div class="card__box">
+          <h3 class="card__title" id="ev1-t"><span class="u">خدمات التدريب</span></h3>
+          <p class="card__desc">يقدم المعهد طيف واسع من البرامج التدريبة المتخصصة الموجهة للموظفين</p>
+          <span class="btn btn--green" aria-hidden="true">
+            <span>معرفة المزيد</span>
+            <svg viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <a class="cardLink" href="#" aria-labelledby="ev1-t">معرفة المزيد</a>
+      </article>
+
+      <article class="card">
+        <img class="card__img" src="assets/img-srv-future.png" alt="">
+        <div class="card__box">
+          <h3 class="card__title" id="ev2-t"><span class="u">مركز الشراكات الإستراتيجية</span></h3>
+          <p class="card__desc">تم العمل على تطوير معايير لتأهيل مدرب لغايات الاستعانة بهم في تنفيذ البرامج التدريبية</p>
+          <span class="btn btn--green" aria-hidden="true">
+            <span>معرفة المزيد</span>
+            <svg viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <a class="cardLink" href="#" aria-labelledby="ev2-t">معرفة المزيد</a>
+      </article>
+
+      <article class="card">
+        <img class="card__img" src="assets/img-srv-future.png" alt="">
+        <div class="card__box">
+          <h3 class="card__title" id="ev3-t"><span class="u">مراكز الجاهزية للمستقبل</span></h3>
+          <p class="card__desc">تم العمل على تطوير معايير لتأهيل مدرب لغايات الاستعانة بهم في تنفيذ البرامج التدريبية</p>
+          <span class="btn btn--green" aria-hidden="true">
+            <span>معرفة المزيد</span>
+            <svg viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <a class="cardLink" href="#" aria-labelledby="ev3-t">معرفة المزيد</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ آخر الأخبار ============ -->
+<section class="news">
+  <div class="container">
+    <div class="news__head">
+      <h2 class="sectionTitle">آخر الأخبار</h2>
+      <div class="news__arrows">
+        <button id="news-prev" aria-label="السابق">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="news-next" aria-label="التالي">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M20 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="newsSlider newsRise">
+
+      <article class="newsCard">
+        <img class="newsCard__img" loading="lazy" src="https://picsum.photos/seed/jaganews1/300/300" alt="">
+        <div class="newsCard__body">
+          <h3 class="newsCard__title" id="nw1-t"><span class="u">مذكرة تفاهم بين الأكاديمية الأردنية للإدارة الحكومية والمدرسة الوطنية الفلسطينية</span></h3>
+          <span class="btn btn--green" aria-hidden="true">
+            <span>معرفة المزيد</span>
+            <svg viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <a class="cardLink" href="#" aria-labelledby="nw1-t">معرفة المزيد</a>
+      </article>
+
+      <article class="newsCard">
+        <img class="newsCard__img" loading="lazy" src="https://picsum.photos/seed/jaganews2/300/300" alt="">
+        <div class="newsCard__body">
+          <h3 class="newsCard__title" id="nw2-t"><span class="u">إطلاق برنامج "تطوير المهارات الأساسية والمتقدمة لسماع صوت المواطن</span></h3>
+          <span class="btn btn--green" aria-hidden="true">
+            <span>معرفة المزيد</span>
+            <svg viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <a class="cardLink" href="#" aria-labelledby="nw2-t">معرفة المزيد</a>
+      </article>
+
+      <article class="newsCard">
+        <img class="newsCard__img" loading="lazy" src="https://picsum.photos/seed/jaganews3/300/300" alt="">
+        <div class="newsCard__body">
+          <h3 class="newsCard__title" id="nw3-t"><span class="u">المنتدى الثاني حول الذكاء الاصطناعي</span></h3>
+          <span class="btn btn--green" aria-hidden="true">
+            <span>معرفة المزيد</span>
+            <svg viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <a class="cardLink" href="#" aria-labelledby="nw3-t">معرفة المزيد</a>
+      </article>
+
+      <article class="newsCard">
+        <img class="newsCard__img" loading="lazy" src="https://picsum.photos/seed/jaganews4/300/300" alt="">
+        <div class="newsCard__body">
+          <h3 class="newsCard__title" id="nw4-t"><span class="u">ورشة عمل حول تطوير الخدمات الحكومية الرقمية</span></h3>
+          <span class="btn btn--green" aria-hidden="true">
+            <span>معرفة المزيد</span>
+            <svg viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <a class="cardLink" href="#" aria-labelledby="nw4-t">معرفة المزيد</a>
+      </article>
+
+      <article class="newsCard">
+        <img class="newsCard__img" loading="lazy" src="https://picsum.photos/seed/jaganews5/300/300" alt="">
+        <div class="newsCard__body">
+          <h3 class="newsCard__title" id="nw5-t"><span class="u">توقيع اتفاقية تعاون مع جامعة مؤتة</span></h3>
+          <span class="btn btn--green" aria-hidden="true">
+            <span>معرفة المزيد</span>
+            <svg viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+        <a class="cardLink" href="#" aria-labelledby="nw5-t">معرفة المزيد</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ Footer ============ -->
+<footer>
+
+  <div class="contactBar">
+    <div class="container">
+      <div class="contactBar__row">
+        <div class="contactItem">
+          <span class="contactItem__ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="contactItem__txt"><b>اتصل بنا</b><span dir="ltr">+962(06) 566 4111</span></div>
+        </div>
+        <div class="contactItem">
+          <span class="contactItem__ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="m22 7-10 6L2 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="contactItem__txt"><b>البريد الإلكتروني</b><span dir="ltr">info@ipa.gov.jo</span></div>
+        </div>
+        <div class="contactItem">
+          <span class="contactItem__ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.6"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="contactItem__txt"><b>أوقات الدوام</b><span>8:00 صباحاً-4:00 مساءً الاحد الى الخميس</span></div>
+        </div>
+        <div class="contactItem">
+          <span class="contactItem__ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H9M17 7v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="contactItem__txt"><b>موقعنا</b><span>شارع الصحافة مبنى رقم 15 عمان، الاردن</span></div>
+        </div>
+        <div class="contactItem">
+          <span class="contactItem__ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div class="contactItem__txt"><b>آخر تحديث</b><span dir="ltr">2026/07/05</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footerMain">
+    <div class="container">
+
+      <div class="footerMain__top">
+        <img class="footerMain__logo" src="assets/logo-maroon.svg" alt="الأكاديمية الأردنية للإدارة الحكومية">
+        <div class="footer__social">
+          <a href="#" aria-label="RSS"><img src="assets/ic-m-rss.svg" alt=""></a>
+          <a href="#" aria-label="LinkedIn"><img src="assets/ic-m-linkedin.svg" alt=""></a>
+          <a href="#" aria-label="YouTube"><img src="assets/ic-m-youtube.svg" alt=""></a>
+          <a href="#" aria-label="Instagram"><img src="assets/ic-m-instagram.svg" alt=""></a>
+          <a href="#" aria-label="X"><img src="assets/ic-m-x.svg" alt=""></a>
+          <a href="#" aria-label="Facebook"><img src="assets/ic-m-facebook.svg" alt=""></a>
+        </div>
+      </div>
+
+      <div class="footerCols">
+        <div class="footerCol">
+          <h4>عن المعهد</h4>
+          <ul>
+            <li><a class="u" href="#">نبذة عن المعهد</a></li>
+            <li><a class="u" href="#">كلمة المدير العام</a></li>
+            <li><a class="u" href="#">المدراء العامون</a></li>
+            <li><a class="u" href="#">مجلس الأمناء</a></li>
+            <li><a class="u" href="#">الهيكل التنظيمي</a></li>
+            <li><a class="u" href="#">استراتيجية المعهد</a></li>
+            <li><a class="u" href="#">شركاء المعهد</a></li>
+            <li><a class="u" href="#">المديريات والوحدات</a></li>
+          </ul>
+        </div>
+        <div class="footerCol">
+          <h4>خدمات التدريب</h4>
+          <ul>
+            <li><a class="u" href="#">البرامج التدريبية</a></li>
+            <li><a class="u" href="#">التسجيل</a></li>
+          </ul>
+          <h4>مركز المعلومات</h4>
+          <ul>
+            <li><a class="u" href="#">التقارير السنوية</a></li>
+            <li><a class="u" href="#">الخطط</a></li>
+            <li><a class="u" href="#">النشرات</a></li>
+            <li><a class="u" href="#">الأخبار</a></li>
+            <li><a class="u" href="#">ألبوم الصور</a></li>
+          </ul>
+        </div>
+        <div class="footerCol">
+          <h4>الخدمات</h4>
+          <ul>
+            <li><a class="u" href="#">الدراسات والاستشارات</a></li>
+            <li><a class="u" href="#">اعتماد مدرب</a></li>
+            <li><a class="u" href="#">اعتماد برنامج تدريبي لغايات الترفيع</a></li>
+            <li><a class="u" href="#">تأجير مرافق</a></li>
+            <li><a class="u" href="#">طلب الانضمام للمستشارين</a></li>
+            <li><a class="u" href="#">طلب شراكة</a></li>
+            <li><a class="u" href="#">اعتماد برنامج تدريبي</a></li>
+          </ul>
+        </div>
+        <div class="footerCol">
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a class="u" href="#">بوابة الموظفين</a></li>
+            <li><a class="u" href="#">العطاءات</a></li>
+            <li><a class="u" href="#">وظائف شاغرة</a></li>
+            <li><a class="u" href="#">شكاوى واقتراحات</a></li>
+            <li><a class="u" href="#">الأسئلة الاكثر تكرارا</a></li>
+            <li><a class="u" href="#">منصة تصفح بأمان</a></li>
+            <li><a class="u" href="#">مدونة السلوك الوظيفي</a></li>
+            <li><a class="u" href="#">روابط مفيدة</a></li>
+          </ul>
+        </div>
+        <div class="footerCol">
+          <h4>التشريعات</h4>
+          <ul>
+            <li><a class="u" href="#">الدستور الأردني</a></li>
+            <li><a class="u" href="#">الأنظمة</a></li>
+            <li><a class="u" href="#">التعليمات والأسس</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footerPartners">
+        <img src="assets/partner-sanad.png" alt="سند">
+        <img src="assets/partner-service.png" alt="بخدمتكم">
+        <img src="assets/partner-rights.png" alt="الخطة الوطنية الشاملة لحقوق الانسان">
+        <img src="assets/partner-info.png" alt="حق الحصول على معلومة">
+        <img src="assets/partner-invest.png" alt="Invest Jordan">
+        <img src="assets/partner-risala.png" alt="رسالة عمان">
+      </div>
+
+    </div>
+  </div>
+
+  <div class="bottomBar">
+    <div class="container">
+      <div class="bottomBar__row">
+        <p class="bottomBar__copy">جميع الحقوق محفوظة © 2026 معهد الإدارة العامة</p>
+        <div class="bottomBar__links">
+          <a class="u" href="#">سياسة الخصوصية</a>
+          <a class="u" href="#">حقوق النشر</a>
+          <a class="u" href="#">إخلاء المسؤولية</a>
+          <a class="u" href="#">شروط الاستخدام</a>
+          <a class="u" href="#">سهولة الوصول</a>
+          <a class="u" href="#">ملفات الارتباط</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</footer>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+$(function () {
+
+  var $timeline = $('.timeline-slider');
+  var milestonesSwiper = null;
+  // counts ruler moves we issued ourselves, so afterChange can tell
+  // them apart from genuine user year selections
+  var pendingRulerSteps = 0;
+
+  // Timeline years in DOM order (descending, with the same gap the ring logic handles)
+  var timelineYears = $('.timeline-year h2').map(function () {
+    return parseInt(this.textContent, 10);
+  }).get();
+
+  function currentTimelineIndex() {
+    return $timeline.slick('slickCurrentSlide');
+  }
+
+  function currentTimelineYear() {
+    var i = currentTimelineIndex();
+    var slide = $timeline[0].slick.$slides[i];
+    return parseInt(slide.getElementsByTagName('h2')[0].textContent, 10);
+  }
+
+  // Year of the card at a given swiper realIndex (loop mode keeps
+  // data-swiper-slide-index pointing at the original position)
+  function yearOfSlide(realIndex) {
+    var slide = milestonesSwiper.slides.find(function (s) {
+      return parseInt(s.getAttribute('data-swiper-slide-index') || s.dataset.index || -1, 10) === realIndex ||
+             (s.getAttribute('data-swiper-slide-index') === null && milestonesSwiper.slides.indexOf(s) === realIndex);
+    }) || milestonesSwiper.slides[realIndex];
+    if (!slide) return -1;
+    return parseInt(slide.getAttribute('data-year'), 10) || -1;
+  }
+
+  // First card (by realIndex) belonging to a given year
+  function firstSlideWithYear(year) {
+    var best = -1;
+    milestonesSwiper.slides.forEach(function (s, i) {
+      if (parseInt(s.getAttribute('data-year'), 10) !== year) return;
+      var attr = s.getAttribute('data-swiper-slide-index');
+      var ri = attr === null ? i : parseInt(attr, 10);
+      if (best === -1 || ri < best) best = ri;
+    });
+    return best;
+  }
+
+  function initSwiper() {
+    milestonesSwiper = new Swiper('#milestone-swiper', {
+      loop: true,
+      slidesPerView: 2,
+      speed: 1000,
+      autoplay: false,
+      effect: 'coverflow',
+      grabCursor: true,
+      centeredSlides: true,
+      coverflowEffect: {
+        rotate: 5,
+        stretch: 0,
+        depth: 300,
+        modifier: 3,
+        slideShadows: true
+      },
+      keyboard: { enabled: false },
+      lazyPreloadPrevNext: 1,
+      navigation: {
+        nextEl: '#milestone-w-swiper-button-next',
+        prevEl: '#milestone-w-swiper-button-prev'
+      },
+      breakpoints: {
+        1:   { slidesPerView: 'auto' },
+        768: { slidesPerView: 2 }
+      }
+    });
+
+    // Cards → timeline: step the year ruler along the shortest ring
+    // path (handles the 2023↔2025 gap and the 2014↔2026 loop
+    // wrap-around). A drag can cross several years in one transition,
+    // so step the full distance, not a single notch.
+    milestonesSwiper.on('transitionStart', function () {
+      var y = yearOfSlide(milestonesSwiper.realIndex);
+      if (y === -1) return;
+      setBigYear(y);
+      var t = currentTimelineYear();
+      if (y === t) return;
+      var ti = timelineYears.indexOf(y);
+      if (ti === -1) return;
+      var n = timelineYears.length;
+      var ci = currentTimelineIndex() % n;
+      var fwd = (ti - ci + n) % n;
+      var back = (ci - ti + n) % n;
+      var action = fwd <= back ? 'slickNext' : 'slickPrev';
+      var steps = Math.min(fwd, back);
+      for (var k = 0; k < steps; k++) {
+        pendingRulerSteps++;
+        $timeline.slick(action);
+      }
+    });
+  }
+
+  // Timeline → cards: when a year is selected, fly the cards to that
+  // year's first slide (runCallbacks=false prevents a feedback loop)
+  $timeline.on('afterChange', function () {
+    positionVerticalLine();
+    // a step we issued ourselves — not a user selection, don't react
+    if (pendingRulerSteps > 0) {
+      pendingRulerSteps--;
+      return;
+    }
+    if (!milestonesSwiper) return;
+    var y = yearOfSlide(milestonesSwiper.realIndex);
+    if (y === -1) return;
+    var t = currentTimelineYear();
+    if (y === t) return;
+    var target = firstSlideWithYear(t);
+    if (target === -1) return;
+    // slideToLoop suppresses callbacks here, so update the big year directly
+    setBigYear(t);
+    milestonesSwiper.slideToLoop(target, 1000, false);
+  });
+
+  // Big year in the section header follows the active slide's year
+  function setBigYear(y) {
+    var el = document.getElementById('timeline-big-year');
+    if (!el || el.textContent === String(y)) return;
+    el.classList.add('is-fading');
+    setTimeout(function () {
+      el.textContent = y;
+      el.classList.remove('is-fading');
+    }, 250);
+  }
+
+  // Keep the black indicator line exactly under the active year.
+  // Infinite mode clones carry .slick-current too, so measure the
+  // one nearest the slider's visual centre.
+  function positionVerticalLine() {
+    var line = document.querySelector('.vertical-line');
+    var list = document.querySelector('.timeline-slider .slick-list');
+    if (!line || !list) return;
+    var listRect = list.getBoundingClientRect();
+    var mid = listRect.left + listRect.width / 2;
+    var cur = null, bestDist = Infinity;
+    document.querySelectorAll('.timeline-slider .slick-current').forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      var d = Math.abs(r.left + r.width / 2 - mid);
+      if (d < bestDist) { bestDist = d; cur = el; }
+    });
+    if (!cur) return;
+    var parent = line.offsetParent || document.querySelector('.timelineWrapper');
+    var r = cur.getBoundingClientRect();
+    var pr = parent.getBoundingClientRect();
+    line.style.right = 'auto';
+    line.style.left = (r.left + r.width / 2 - pr.left - line.offsetWidth / 2) + 'px';
+  }
+
+  $timeline.on('init', function () {
+    setTimeout(initSwiper, 100);
+    setTimeout(positionVerticalLine, 120);
+  });
+  $timeline.on('setPosition', function () {
+    positionVerticalLine();
+  });
+
+  $timeline.slick({
+    rtl: document.dir === 'rtl',
+    speed: 300,
+    slidesToShow: 7,
+    slidesToScroll: 1,
+    dots: false,
+    arrows: false,
+    centerMode: true,
+    focusOnSelect: true,
+    // never drop programmatic steps issued mid-animation, or the
+    // ruler falls out of sync with the cards
+    waitForAnimate: false,
+    responsive: [
+      { breakpoint: 1199, settings: { slidesToShow: 5, slidesToScroll: 1 } },
+      { breakpoint: 991,  settings: { slidesToShow: 3, slidesToScroll: 1 } },
+      { breakpoint: 480,  settings: { slidesToShow: 3, slidesToScroll: 1 } }
+    ]
+  });
+
+  window.addEventListener('resize', function () {
+    setTimeout(positionVerticalLine, 60);
+  });
+
+  // Hero story carousel: each progress segment fills over HERO_DURATION
+  // (Instagram-story style, right→left in RTL); when a segment completes,
+  // the background image and card content advance together, then the next
+  // segment starts filling. Loops back to the first slide after the last.
+  var HERO_DURATION = 5000; // keep in sync with the heroFill animation in the CSS
+  var heroTitles = [
+    'خمسة عقود من بناء<br>القيادات والكفاءات الإدارية',
+    'نُعدّ قادة المستقبل<br>لخدمة القطاع العام',
+    'شراكات إستراتيجية<br>لتطوير الإدارة الحكومية',
+    'برامج تدريبية متخصصة<br>بمعايير عالمية'
+  ];
+  var heroIdx = 0;
+  var $heroTitle = $('#hero-title');
+  var $heroBgs = $('.hero__bg');
+  var $heroSegs = $('.hero__progress i');
+  function heroGoTo(i) {
+    heroIdx = i;
+    // crossfade the background image
+    $heroBgs.removeClass('is-active').eq(i).addClass('is-active');
+    // fade the card content out, swap, fade back in
+    $heroTitle.addClass('is-fading');
+    setTimeout(function () {
+      $heroTitle.html(heroTitles[i]).removeClass('is-fading');
+    }, 450);
+    // story bar: done for passed slides, restart fill on the current one
+    $heroSegs.each(function (j) {
+      this.classList.remove('is-playing', 'is-done');
+      if (j < i) this.classList.add('is-done');
+    });
+    var seg = $heroSegs[i];
+    void seg.offsetWidth; // reflow so the fill animation restarts from zero
+    seg.classList.add('is-playing');
+  }
+  if ($heroTitle.length) {
+    setInterval(function () {
+      heroGoTo((heroIdx + 1) % heroTitles.length);
+    }, HERO_DURATION);
+  }
+
+  // News carousel — 3-up, custom circle arrows
+  $('.newsSlider').slick({
+    rtl: document.dir === 'rtl',
+    speed: 500,
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    infinite: false,
+    dots: false,
+    prevArrow: $('#news-prev'),
+    nextArrow: $('#news-next'),
+    responsive: [
+      { breakpoint: 1199, settings: { slidesToShow: 2 } },
+      { breakpoint: 767,  settings: { slidesToShow: 1 } }
+    ]
+  });
+
+  // Card grids: staggered rise-in the first time each grid scrolls
+  // into view (0.01→1 opacity, 120px→0 rise; delays live in the CSS —
+  // same treatment as the previous featured-cards section)
+  var riseTargets = document.querySelectorAll('.rise, .newsRise');
+  if ('IntersectionObserver' in window) {
+    var riseObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-inview');
+        riseObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.15 });
+    riseTargets.forEach(function (el) { riseObserver.observe(el); });
+  } else {
+    riseTargets.forEach(function (el) { el.classList.add('is-inview'); });
+  }
+});
+</script>
+
+</body>
+</html>
